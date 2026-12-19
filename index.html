@@ -118,7 +118,8 @@ h2.st{font:500 30px/1 'Bahnschrift Condensed','Bahnschrift','Barlow Condensed',s
 .arq .rimg{grid-column:3}.arq .rimg img{width:100%;display:block}
 .arq .yr,.arq .ver{font:300 13px/1.2 'Bahnschrift','Barlow',sans-serif;color:inherit;text-decoration:none;margin-top:22px;grid-row:5}
 .arq .yr{grid-column:1}.arq .ver{grid-column:5;justify-self:end;margin-right:1.4vw}
-@media (max-width:760px){.top{grid-template-columns:1fr;padding-right:2.6vw}.top header,.top nav{grid-column:1}.top nav{margin-top:8px}
+nav .m{display:none}
+@media (max-width:760px){nav .d{display:none}nav .m{display:inline}nav a{gap:0}.top{grid-template-columns:auto 1fr;column-gap:12px;padding-right:3vw}.top header{grid-column:1}.top{align-items:center}.top nav{grid-column:2;margin-top:0;justify-content:center;align-self:center;gap:12px 20px}.top nav a{font-size:12px}nav a b{font-size:12px}
 .arq{grid-template-columns:1fr;padding-right:2.6vw}.arq h2.st,.arq .sub,.arq .v3,.arq .txt,.arq .gal,.arq .yr,.arq .ver{grid-column:1;grid-row:auto}
 .arq .gal{grid-template-columns:1fr;margin-top:24px;row-gap:16px}.arq .frs{flex-direction:row}.arq .fr{flex:1}.arq .rimg{grid-column:1}.arq .ver{margin-right:0}.arq .pp,.arq .cap{font-size:12px}}
 .zl{position:absolute;left:0;top:0;pointer-events:none;opacity:0;white-space:nowrap;will-change:transform}
@@ -174,7 +175,7 @@ nav a:hover,nav a:focus-visible{transform:translateX(8px) rotate(-2deg)}
 </head>
 <body>
 <div class="top"><header><h1><a href="#inicio">PORTAFOLIO</a></h1><p>Emiliano León</p></header>
-<nav><a href="#arquitectura"><b>[01]</b>arquitectura</a><a href="#playeras"><b>[02]</b>moda</a><a href="#experiencia"><b>[03]</b>experiencia</a><a href="#visuales"><b>[04]</b>visuales</a><a href="#info"><b>[05]</b>info</a></nav></div>
+<nav><a href="#arquitectura"><b class="d">[01]</b><b class="m">01.</b><span class="d">arquitectura</span><span class="m">arq</span></a><a href="#playeras"><b class="d">[02]</b><b class="m">02.</b><span class="d">moda</span><span class="m">moda</span></a><a href="#experiencia"><b class="d">[03]</b><b class="m">03.</b><span class="d">experiencia</span><span class="m">exp</span></a><a href="#visuales"><b class="d">[04]</b><b class="m">04.</b><span class="d">visuales</span><span class="m">vis</span></a><a href="#info"><b class="d">[05]</b><b class="m">05.</b><span class="d">info</span><span class="m">info</span></a></nav></div>
 <div id="detail">
 <main class="work arq" id="dt">
 <h2 class="st"><a class="bk" href="#arquitectura">[01] arquitectura</a></h2>
@@ -272,7 +273,7 @@ function buildModel(key){
   const g=new THREE.Group(),fm=new THREE.MeshBasicMaterial({color:new THREE.Color(css('--bg')||'#f4f2ee'),side:THREE.DoubleSide,polygonOffset:true,polygonOffsetFactor:1,polygonOffsetUnits:1}),
   lm=new THREE.LineBasicMaterial({color:new THREE.Color(css('--mute')||'#8a867d')});LM.push(lm);
   [[Hm.b,Hm.be]].concat(Hm.t?[[Hm.t,Hm.te]]:[]).forEach(a=>{const mh=new THREE.Mesh(a[0],fm);mh.add(new THREE.LineSegments(a[1],lm));if(Hm.c&&a[0]===(Hm.t||Hm.b))mh.add(new THREE.LineSegments(Hm.c,lm));g.add(mh)});return g}
-function tint(lm,to,ms){const a=lm.color.clone(),b=new THREE.Color(to),t0=performance.now();lm._t=t0;(function f(){if(lm._t!==t0)return;const k=Math.min(1,(performance.now()-t0)/(ms||220));lm.color.copy(a).lerp(b,k);if(k<1)requestAnimationFrame(f)})()}
+function tint(lm,to,ms){if(!lm)return;const a=lm.color.clone(),b=new THREE.Color(to),t0=performance.now();lm._t=t0;(function f(){if(lm._t!==t0)return;const k=Math.min(1,(performance.now()-t0)/(ms||220));lm.color.copy(a).lerp(b,k);if(k<1)requestAnimationFrame(f)})()}
 // ---- zonas de uso (cubiertas) con nombre
 const ZN={c:[104.2009,15.7336,-189.3428],s:.08711};
 const ZONES=[
